@@ -20,10 +20,19 @@ int OnInit()
 void OnTick()
 {
    double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   Comment(
-    "當前價格: ", DoubleToString(bid, 2), "\n",
-    "設定價格: ", DoubleToString(BuyBelowPrice, 2)
-  );
+    Comment(
+      "當前價格: ", DoubleToString(bid, 2), "\n",
+      "設定價格: ", DoubleToString(BuyBelowPrice, 2), "\n"
+   );
+   
+   
+   // 如果已經持有此商品部位，則不再下單
+   if (PositionSelect(_Symbol))
+   {
+      Comment("已有持倉，略過下單");
+      return;
+   }
+   
    // 如果當前價格低於或等於設定價格
    if(bid <= BuyBelowPrice)
    {
